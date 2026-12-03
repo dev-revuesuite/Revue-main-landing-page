@@ -87,7 +87,10 @@
 
       // Whole units; a real price never shows as 0.
       var local = rupees === 0 ? 0 : Math.max(1, Math.round(rupees / rate));
-      node.nodeValue = node.nodeValue.replace(RUPEES, format(local));
+      // A function, not a string: in a replacement string "$1" (as in "$106") means
+      // "the matched text", which garbled dollar prices.
+      var shown = format(local);
+      node.nodeValue = node.nodeValue.replace(RUPEES, function () { return shown; });
       changed++;
 
       if (rupees > 0) {
